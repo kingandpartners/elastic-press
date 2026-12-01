@@ -121,7 +121,8 @@ function parse_acf_field( $field, $value, $data = array(), $base_prefix = '' ) {
 						// Note: `acf_get_field` may not find $key,
 						// so check $f for false/null values
 						if ( $f && array_key_exists('type', $f) && 'clone' === $f['type'] ) {
-							$f = $f['sub_fields'][ $idx ];
+							// The clone may have fewer sub fields than the saved layout has values.
+							$f = isset( $f['sub_fields'][ $idx ] ) ? $f['sub_fields'][ $idx ] : false;
 						}
 
 						$parsed_value = parse_acf_field( $f, $mod, $data, $base_prefix );
